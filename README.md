@@ -16,7 +16,7 @@ You save your recipes once, place them on the days of the week, and choose how m
 The app then adds up every ingredient across the week, scales it to the servings, and gives you one shopping list.
 
 It is a full-stack project. The **React + TypeScript** frontend talks to an **ASP.NET Core (.NET 10) Web API**, which stores the data in **PostgreSQL** through **Entity Framework Core**.
-**GitHub Actions** runs the tests on every push and deploys to **Azure**, and **Docker** packages the API and the frontend into one image.
+**GitHub Actions** runs the tests on every push, and **Docker** packages the API and the frontend into one image.
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
 | **Backend** | ASP.NET Core (.NET 10) Web API, Entity Framework Core |
 | **Database** | PostgreSQL |
 | **Testing** | xUnit with an EF Core in-memory database |
-| **CI/CD** | GitHub Actions runs the tests on every push and deploys `main` to Azure App Service |
+| **CI** | GitHub Actions builds and tests the API and the frontend on every push |
 | **Container** | Docker: one image serves both the API and the frontend |
 
 ## Features
@@ -75,5 +75,5 @@ MealPlanner.Api/         ASP.NET Core API (controllers, models, DTOs, EF Core mi
 MealPlanner.Api.Tests/   xUnit tests for the controllers
 meal-planner-web/        React frontend
 Dockerfile               Builds the frontend and API into one image
-.github/workflows/       CI (build + test) and deployment to Azure
+.github/workflows/       CI (build + test)
 ```
