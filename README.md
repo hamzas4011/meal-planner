@@ -2,33 +2,36 @@
 
 [![CI](https://github.com/hamzas4011/meal-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/hamzas4011/meal-planner/actions/workflows/ci.yml)
 
-A full-stack web app to plan your meals for the week. It automatically works out what you need to buy.
+A full-stack web app for planning your meals for the week.
+Pick your recipes, and it works out the shopping list for you.
 
-**Add ingredients → build recipes → plan your week → get your shopping list.**
+<p align="center">
+  <img src="docs/week-plan.png" alt="Week plan" width="100%">
+</p>
 
-**🔗 Live demo: [Open the app](https://meal-planner-fre2hnc2b6eghndf.swedencentral-01.azurewebsites.net/)**
+<table>
+  <tr>
+    <td width="50%"><img src="docs/recipes.png" alt="Recipes"></td>
+    <td width="50%"><img src="docs/shopping-list.png" alt="Shopping list"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Recipes</b></td>
+    <td align="center"><b>Shopping list</b></td>
+  </tr>
+</table>
 
-> No sign-up needed. Click **Try an example week** to fill the plan with sample recipes.
-> The demo runs on a free hosting plan, so the first load can take up to a minute while the server wakes up.
+## About
 
-## Screenshots
+Meal Planner helps you decide what to eat this week and what to buy for it.
+You save your recipes once, place them on the days of the week, and choose how many servings you need.
+The app then adds up every ingredient across the week, scales it to the servings, and gives you one shopping list.
 
-### Week plan
-![Week plan](docs/week-plan.png)
-
-### Recipes
-![Recipes](docs/recipes.png)
-
-### Shopping list
-![Shopping list](docs/shopping-list.png)
-
-## Features
-
-- **Example week:** one click fills the week with sample recipes, so you can try the app right away
-- **Recipes:** create recipes with ingredients, quantities and servings
-- **Week plan:** plan meals for each day, move between weeks, and undo a removed meal
-- **Shopping list:** totals all ingredients for a date range, scaled to the planned servings. You can tick items off and print the list.
-- **Accessible:** works with keyboard and screen readers, has visible labels, supports dark mode, and works on phones
+```mermaid
+flowchart LR
+    A[🥕 Ingredients] --> B[📖 Recipes]
+    B --> C[📅 Week plan<br/>days + servings]
+    C --> D[🛒 Shopping list<br/>totalled and scaled]
+```
 
 ## Tech stack
 
@@ -36,27 +39,33 @@ A full-stack web app to plan your meals for the week. It automatically works out
 |---|---|
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, React Router |
 | **Backend** | ASP.NET Core (.NET 10) Web API, Entity Framework Core |
-| **Database** | PostgreSQL (Neon in production) |
+| **Database** | PostgreSQL |
 | **Testing** | xUnit with an EF Core in-memory database |
-| **CI/CD** | GitHub Actions tests every push and deploys `main` to Azure App Service |
+| **CI/CD** | GitHub Actions builds and tests every push |
 | **Container** | Docker: one image serves both the API and the frontend |
+
+## Features
+
+- **Recipes:** create recipes with ingredients, quantities and servings
+- **Week plan:** plan meals for each day, move between weeks, and undo a removed meal
+- **Shopping list:** totals all ingredients for a date range, scaled to the planned servings. Tick items off or print the list.
+- **Example week:** one click fills the week with sample recipes, so you can try the app right away
+- **Accessible:** works with keyboard and screen readers, supports dark mode, and works on phones
 
 ## Run locally
 
-Requires .NET 10, Node.js 22+ and PostgreSQL. Set the connection string with `dotnet user-secrets` in `MealPlanner.Api`, then:
+Requires .NET 10, Node.js 22+ and PostgreSQL.
 
-```bash
-npm install && npm install --prefix meal-planner-web
-dotnet ef database update --project MealPlanner.Api
-npm run dev
-```
+1. Set the database connection string in `MealPlanner.Api`:
 
-## Project structure
+   ```bash
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Database=mealplanner;Username=postgres;Password=yourpassword" --project MealPlanner.Api
+   ```
 
-```
-MealPlanner.Api/         ASP.NET Core API (controllers, models, DTOs, EF Core migrations)
-MealPlanner.Api.Tests/   xUnit tests for the controllers
-meal-planner-web/        React frontend
-Dockerfile               Builds the frontend and API into one image
-.github/workflows/       CI (build + test) and deployment to Azure
-```
+2. Install, create the database and start the app:
+
+   ```bash
+   npm install && npm install --prefix meal-planner-web
+   dotnet ef database update --project MealPlanner.Api
+   npm run dev
+   ```
