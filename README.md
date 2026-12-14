@@ -2,29 +2,21 @@
 
 [![CI](https://github.com/hamzas4011/meal-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/hamzas4011/meal-planner/actions/workflows/ci.yml)
 
-A full-stack web app for planning your meals for the week.
+A full-stack web app for planning your meals for the week, built with **React + TypeScript**, **ASP.NET Core (.NET 10)** and **PostgreSQL**.
 Pick your recipes, and it works out the shopping list for you.
 
 <p align="center">
-  <img src="docs/week-plan.png" alt="Week plan" width="100%">
+  <img src="docs/demo.gif" alt="Demo: planning a week, ticking off the shopping list and browsing recipes" width="100%">
 </p>
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/recipes.png" alt="Recipes"></td>
-    <td width="50%"><img src="docs/shopping-list.png" alt="Shopping list"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Recipes</b></td>
-    <td align="center"><b>Shopping list</b></td>
-  </tr>
-</table>
 
 ## About
 
 Meal Planner helps you decide what to eat this week and what to buy for it.
 You save your recipes once, place them on the days of the week, and choose how many servings you need.
 The app then adds up every ingredient across the week, scales it to the servings, and gives you one shopping list.
+
+It is a full-stack project. The **React + TypeScript** frontend talks to an **ASP.NET Core (.NET 10) Web API**, which stores the data in **PostgreSQL** through **Entity Framework Core**.
+**GitHub Actions** runs the tests on every push and deploys to **Azure**, and **Docker** packages the API and the frontend into one image.
 
 ```mermaid
 flowchart LR
