@@ -6,7 +6,7 @@ A full-stack web app for planning your meals for the week, built with **React + 
 Pick your recipes, and it works out the shopping list for you.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Demo: planning a week, ticking off the shopping list and browsing recipes" width="100%">
+  <img src="docs/demo.gif" alt="Demo: the week plan, then the recipes and the shopping list" width="100%">
 </p>
 
 ## About
