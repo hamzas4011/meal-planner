@@ -41,7 +41,7 @@ flowchart LR
 | **Backend** | ASP.NET Core (.NET 10) Web API, Entity Framework Core |
 | **Database** | PostgreSQL |
 | **Testing** | xUnit with an EF Core in-memory database |
-| **CI/CD** | GitHub Actions builds and tests every push |
+| **CI/CD** | GitHub Actions runs the tests on every push and deploys `main` to Azure App Service |
 | **Container** | Docker: one image serves both the API and the frontend |
 
 ## Features
@@ -54,18 +54,34 @@ flowchart LR
 
 ## Run locally
 
-Requires .NET 10, Node.js 22+ and PostgreSQL.
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), [Node.js 22+](https://nodejs.org/) and a PostgreSQL database.
 
-1. Set the database connection string in `MealPlanner.Api`:
+```bash
+# 1. Install dependencies
+npm install
+npm install --prefix meal-planner-web
 
-   ```bash
-   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Database=mealplanner;Username=postgres;Password=yourpassword" --project MealPlanner.Api
-   ```
+# 2. Point the API at your database (stored outside the repo with user secrets)
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
+  "Host=localhost;Database=mealplanner;Username=postgres;Password=yourpassword" \
+  --project MealPlanner.Api
 
-2. Install, create the database and start the app:
+# 3. Create the database tables
+dotnet tool install --global dotnet-ef   # only needed once
+dotnet ef database update --project MealPlanner.Api
 
-   ```bash
-   npm install && npm install --prefix meal-planner-web
-   dotnet ef database update --project MealPlanner.Api
-   npm run dev
-   ```
+# 4. Start the API and the frontend together
+npm run dev
+```
+
+Then open http://localhost:5173. Run the tests with `npm test`.
+
+## Project structure
+
+```
+MealPlanner.Api/         ASP.NET Core API (controllers, models, DTOs, EF Core migrations)
+MealPlanner.Api.Tests/   xUnit tests for the controllers
+meal-planner-web/        React frontend
+Dockerfile               Builds the frontend and API into one image
+.github/workflows/       CI (build + test) and deployment to Azure
+```
